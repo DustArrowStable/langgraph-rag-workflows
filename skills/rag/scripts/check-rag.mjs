@@ -4,6 +4,7 @@
 // Repository Baseline Suite: DustArrowStable/langgraph-rag-workflows (edition 151cb787cbfd)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "rag";
 const SKILL_TITLE = "RAG";
