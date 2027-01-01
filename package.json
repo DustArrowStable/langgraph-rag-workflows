@@ -1,0 +1,13 @@
+{
+  "name": "@dustarrowstable/langgraph-rag-workflows",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (langgraph, langchain, langchain-kit, rag, vector-database).",
+  "scripts": {
+    "postinstall": "node skills/langgraph/scripts/check-langgraph.mjs --json",
+    "prepare": "node skills/langgraph/scripts/check-langgraph.mjs --json",
+    "check": "node skills/langgraph/scripts/check-langgraph.mjs --json",
+    "test": "node skills/langgraph/scripts/check-langgraph.mjs --json"
+  }
+}
