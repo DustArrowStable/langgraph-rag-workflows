@@ -16,10 +16,10 @@ Production Retrieval-Augmented Generation (RAG) architecture covering structure-
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-rag.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/rag/scripts/check-rag.mjs --json || node "$HOME/.agents/skills/rag/scripts/check-rag.mjs" --json || node "%USERPROFILE%/.agents/skills/rag/scripts/check-rag.mjs" --json || node .claude/skills/rag/scripts/check-rag.mjs --json || node .cursor/skills/rag/scripts/check-rag.mjs --json
+node .agents/skills/rag/scripts/check-rag.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/rag/scripts/check-rag.mjs`, `.claude/skills/rag/scripts/check-rag.mjs`, `.cursor/skills/rag/scripts/check-rag.mjs` and global `-g` installs at `~/.agents/skills/rag/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/rag/scripts/check-rag.mjs --json` or `node .cursor/skills/rag/scripts/check-rag.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-rag.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

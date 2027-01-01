@@ -16,10 +16,10 @@ Production vector database engineering covering strict dimension/L2-norm validat
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-vector-database.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/vector-database/scripts/check-vector-database.mjs --json || node "$HOME/.agents/skills/vector-database/scripts/check-vector-database.mjs" --json || node "%USERPROFILE%/.agents/skills/vector-database/scripts/check-vector-database.mjs" --json || node .claude/skills/vector-database/scripts/check-vector-database.mjs --json || node .cursor/skills/vector-database/scripts/check-vector-database.mjs --json
+node .agents/skills/vector-database/scripts/check-vector-database.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/vector-database/scripts/check-vector-database.mjs`, `.claude/skills/vector-database/scripts/check-vector-database.mjs`, `.cursor/skills/vector-database/scripts/check-vector-database.mjs` and global `-g` installs at `~/.agents/skills/vector-database/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/vector-database/scripts/check-vector-database.mjs --json` or `node .cursor/skills/vector-database/scripts/check-vector-database.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-vector-database.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

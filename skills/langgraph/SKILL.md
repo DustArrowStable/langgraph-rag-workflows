@@ -16,10 +16,10 @@ Production LangGraph stateful workflow architecture covering typed reducer state
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-langgraph.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/langgraph/scripts/check-langgraph.mjs --json || node "$HOME/.agents/skills/langgraph/scripts/check-langgraph.mjs" --json || node "%USERPROFILE%/.agents/skills/langgraph/scripts/check-langgraph.mjs" --json || node .claude/skills/langgraph/scripts/check-langgraph.mjs --json || node .cursor/skills/langgraph/scripts/check-langgraph.mjs --json
+node .agents/skills/langgraph/scripts/check-langgraph.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/langgraph/scripts/check-langgraph.mjs`, `.claude/skills/langgraph/scripts/check-langgraph.mjs`, `.cursor/skills/langgraph/scripts/check-langgraph.mjs` and global `-g` installs at `~/.agents/skills/langgraph/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/langgraph/scripts/check-langgraph.mjs --json` or `node .cursor/skills/langgraph/scripts/check-langgraph.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-langgraph.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
