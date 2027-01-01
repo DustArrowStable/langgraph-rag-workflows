@@ -4,7 +4,7 @@ description: "Production Retrieval-Augmented Generation (RAG) architecture cover
 license: MIT
 metadata:
   category: "Retrieval & Agent Patterns"
-  version: "1.1.0"
+  version: "2.4.0"
 ---
 
 # RAG
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Enforcing multi-tenant ACL metadata pre-filtering before similarity ranking to prevent cross-tenant context leaks
 - Eliminating RAG hallucinations with minimum relevance thresholds, abstention paths, and verifiable chunk citations
 - Tuning document chunk size, overlap, and document-level re-ranking for high recall@k without context bloat
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-rag.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/rag/scripts/check-rag.mjs --json || node .claude/skills/rag/scripts/check-rag.mjs --json || node .cursor/skills/rag/scripts/check-rag.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/rag/scripts/check-rag.mjs`, `.claude/skills/rag/scripts/check-rag.mjs`, or `.cursor/skills/rag/scripts/check-rag.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -4,7 +4,7 @@ description: "Production LangGraph stateful workflow architecture covering typed
 license: MIT
 metadata:
   category: "Agent Orchestration Frameworks"
-  version: "1.1.0"
+  version: "2.4.0"
 ---
 
 # LangGraph
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Wiring durable checkpoint persistence (`thread_id`) and resumable `interrupt()` / `Command(resume=...)` human approvals
 - Preventing runaway graph cycles with explicit `iteration` counters, conditional terminal edges, and `recursion_limit`
 - Structuring pure, testable LangGraph nodes that return minimal partial state patches instead of mutating shared dicts
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-langgraph.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/langgraph/scripts/check-langgraph.mjs --json || node .claude/skills/langgraph/scripts/check-langgraph.mjs --json || node .cursor/skills/langgraph/scripts/check-langgraph.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/langgraph/scripts/check-langgraph.mjs`, `.claude/skills/langgraph/scripts/check-langgraph.mjs`, or `.cursor/skills/langgraph/scripts/check-langgraph.mjs`.)*
 
 ## Architecture & Implementation Rules
 

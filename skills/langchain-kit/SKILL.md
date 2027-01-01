@@ -4,7 +4,7 @@ description: "Production LangChain v0.3 orchestration kit composing LCEL `Runnab
 license: MIT
 metadata:
   category: "LLM Orchestration & RAG"
-  version: "1.1.0"
+  version: "2.4.0"
 ---
 
 # LangChain Kit
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating fragile regex JSON parsing by binding `.with_structured_output(..., strict=True)` on chat models
 - Hardening LLM pipelines against transient provider outages via `.with_retry()` and `.with_fallbacks()` routing
 - Capping retrieved RAG chunk counts and character budgets before prompt assembly to stop context overflow
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-langchain-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/langchain-kit/scripts/check-langchain-kit.mjs --json || node .claude/skills/langchain-kit/scripts/check-langchain-kit.mjs --json || node .cursor/skills/langchain-kit/scripts/check-langchain-kit.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/langchain-kit/scripts/check-langchain-kit.mjs`, `.claude/skills/langchain-kit/scripts/check-langchain-kit.mjs`, or `.cursor/skills/langchain-kit/scripts/check-langchain-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 
