@@ -11,6 +11,16 @@ metadata:
 
 Production LangChain Core (LCEL) architecture covering composable Runnable pipelines, `with_structured_output(include_raw=True)`, retry/fallback chains, bounded batch concurrency, and callback telemetry.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-langchain.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/langchain/scripts/check-langchain.mjs --json || node "$HOME/.agents/skills/langchain/scripts/check-langchain.mjs" --json || node "%USERPROFILE%/.agents/skills/langchain/scripts/check-langchain.mjs" --json || node .claude/skills/langchain/scripts/check-langchain.mjs --json || node .cursor/skills/langchain/scripts/check-langchain.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/langchain/scripts/check-langchain.mjs`, `.claude/skills/langchain/scripts/check-langchain.mjs`, `.cursor/skills/langchain/scripts/check-langchain.mjs` and global `-g` installs at `~/.agents/skills/langchain/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Extracting validated Pydantic models via `.with_structured_output(..., include_raw=True)` with raw tokens inspection
 - Wiring `.with_retry(...)`, `.with_fallbacks(...)`, and `RunnableConfig(max_concurrency=...)` on batch jobs
 - Instrumenting LangChain runs with custom `BaseCallbackHandler` latency and error telemetry hooks
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-langchain.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/langchain/scripts/check-langchain.mjs --json || node .claude/skills/langchain/scripts/check-langchain.mjs --json || node .cursor/skills/langchain/scripts/check-langchain.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/langchain/scripts/check-langchain.mjs`, `.claude/skills/langchain/scripts/check-langchain.mjs`, or `.cursor/skills/langchain/scripts/check-langchain.mjs`.)*
 
 ## Architecture & Implementation Rules
 

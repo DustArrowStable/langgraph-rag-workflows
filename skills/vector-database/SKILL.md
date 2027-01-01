@@ -11,6 +11,16 @@ metadata:
 
 Production vector database engineering covering strict dimension/L2-norm validation, mandatory tenant/ACL pre-filtering, HNSW `ef_search` recall tuning, and deterministic Reciprocal Rank Fusion (RRF) hybrid search.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-vector-database.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/vector-database/scripts/check-vector-database.mjs --json || node "$HOME/.agents/skills/vector-database/scripts/check-vector-database.mjs" --json || node "%USERPROFILE%/.agents/skills/vector-database/scripts/check-vector-database.mjs" --json || node .claude/skills/vector-database/scripts/check-vector-database.mjs --json || node .cursor/skills/vector-database/scripts/check-vector-database.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/vector-database/scripts/check-vector-database.mjs`, `.claude/skills/vector-database/scripts/check-vector-database.mjs`, `.cursor/skills/vector-database/scripts/check-vector-database.mjs` and global `-g` installs at `~/.agents/skills/vector-database/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Validating embedding dimensionality, finite float values, and unit L2 normalization before upsert or query
 - Managing embedding model version migrations cleanly via versioned namespaces/collections without mixing vector spaces
 - Applying quantization (scalar int8 / binary with rescore oversampling) to cut vector index RAM by 4x-32x
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-vector-database.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/vector-database/scripts/check-vector-database.mjs --json || node .claude/skills/vector-database/scripts/check-vector-database.mjs --json || node .cursor/skills/vector-database/scripts/check-vector-database.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/vector-database/scripts/check-vector-database.mjs`, `.claude/skills/vector-database/scripts/check-vector-database.mjs`, or `.cursor/skills/vector-database/scripts/check-vector-database.mjs`.)*
 
 ## Architecture & Implementation Rules
 

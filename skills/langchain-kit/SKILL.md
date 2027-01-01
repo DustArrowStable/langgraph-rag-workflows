@@ -11,6 +11,16 @@ metadata:
 
 Production LangChain v0.3 orchestration kit composing LCEL `RunnableLambda` pipelines with strict Pydantic JSON-schema extraction, bounded RAG context budgeting, retries, and provider fallbacks.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-langchain-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/langchain-kit/scripts/check-langchain-kit.mjs --json || node "$HOME/.agents/skills/langchain-kit/scripts/check-langchain-kit.mjs" --json || node "%USERPROFILE%/.agents/skills/langchain-kit/scripts/check-langchain-kit.mjs" --json || node .claude/skills/langchain-kit/scripts/check-langchain-kit.mjs --json || node .cursor/skills/langchain-kit/scripts/check-langchain-kit.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/langchain-kit/scripts/check-langchain-kit.mjs`, `.claude/skills/langchain-kit/scripts/check-langchain-kit.mjs`, `.cursor/skills/langchain-kit/scripts/check-langchain-kit.mjs` and global `-g` installs at `~/.agents/skills/langchain-kit/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating fragile regex JSON parsing by binding `.with_structured_output(..., strict=True)` on chat models
 - Hardening LLM pipelines against transient provider outages via `.with_retry()` and `.with_fallbacks()` routing
 - Capping retrieved RAG chunk counts and character budgets before prompt assembly to stop context overflow
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-langchain-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/langchain-kit/scripts/check-langchain-kit.mjs --json || node .claude/skills/langchain-kit/scripts/check-langchain-kit.mjs --json || node .cursor/skills/langchain-kit/scripts/check-langchain-kit.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/langchain-kit/scripts/check-langchain-kit.mjs`, `.claude/skills/langchain-kit/scripts/check-langchain-kit.mjs`, or `.cursor/skills/langchain-kit/scripts/check-langchain-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 
