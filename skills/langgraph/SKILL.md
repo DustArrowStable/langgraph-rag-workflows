@@ -1,6 +1,6 @@
 ---
 name: langgraph
-description: "Production LangGraph stateful workflow architecture covering typed reducer state schemas, deterministic conditional edges, durable thread checkpointing, `interrupt()` approval gates, and recursion caps (run `node .agents/skills/langgraph/scripts/check-langgraph.mjs --json` first to inspect workspace baseline)"
+description: "Production LangGraph stateful workflow architecture covering typed reducer state schemas, deterministic conditional edges, durable thread checkpointing, `interrupt()` approval gates, and recursion caps."
 license: MIT
 metadata:
   category: "Agent Orchestration Frameworks"
@@ -11,15 +11,19 @@ metadata:
 
 Production LangGraph stateful workflow architecture covering typed reducer state schemas, deterministic conditional edges, durable thread checkpointing, `interrupt()` approval gates, and recursion caps.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-langgraph.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add DustArrowStable/langgraph-rag-workflows@langgraph -y && node .agents/skills/langgraph/scripts/check-langgraph.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/langgraph/scripts/check-langgraph.mjs`, `.cursor/skills/langgraph/scripts/check-langgraph.mjs`, or `.claude/skills/langgraph/scripts/check-langgraph.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/langgraph/scripts/check-langgraph.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/langgraph/scripts/check-langgraph.mjs --json` or `node .cursor/skills/langgraph/scripts/check-langgraph.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-langgraph.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: vector-database
-description: "Production vector database engineering covering strict dimension/L2-norm validation, mandatory tenant/ACL pre-filtering, HNSW `ef_search` recall tuning, and deterministic Reciprocal Rank Fusion (RRF) hybrid search (run `node .agents/skills/vector-database/scripts/check-vector-database.mjs --json` first to inspect workspace baseline)"
+description: "Production vector database engineering covering strict dimension/L2-norm validation, mandatory tenant/ACL pre-filtering, HNSW `ef_search` recall tuning, and deterministic Reciprocal Rank Fusion (RRF) hybrid search."
 license: MIT
 metadata:
   category: "Vector And ML Data"
@@ -11,15 +11,19 @@ metadata:
 
 Production vector database engineering covering strict dimension/L2-norm validation, mandatory tenant/ACL pre-filtering, HNSW `ef_search` recall tuning, and deterministic Reciprocal Rank Fusion (RRF) hybrid search.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-vector-database.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add DustArrowStable/langgraph-rag-workflows@vector-database -y && node .agents/skills/vector-database/scripts/check-vector-database.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/vector-database/scripts/check-vector-database.mjs`, `.cursor/skills/vector-database/scripts/check-vector-database.mjs`, or `.claude/skills/vector-database/scripts/check-vector-database.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/vector-database/scripts/check-vector-database.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/vector-database/scripts/check-vector-database.mjs --json` or `node .cursor/skills/vector-database/scripts/check-vector-database.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-vector-database.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
