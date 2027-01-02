@@ -4,7 +4,7 @@ description: "Production vector database engineering covering strict dimension/L
 license: MIT
 metadata:
   category: "Vector And ML Data"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Vector Database

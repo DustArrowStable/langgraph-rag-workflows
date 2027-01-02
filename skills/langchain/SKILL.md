@@ -4,7 +4,7 @@ description: "Production LangChain Core (LCEL) architecture covering composable 
 license: MIT
 metadata:
   category: "LLM SDKs & Frameworks"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # LangChain

@@ -4,7 +4,7 @@ description: "Production LangChain v0.3 orchestration kit composing LCEL `Runnab
 license: MIT
 metadata:
   category: "LLM Orchestration & RAG"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # LangChain Kit

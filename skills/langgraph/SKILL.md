@@ -4,7 +4,7 @@ description: "Production LangGraph stateful workflow architecture covering typed
 license: MIT
 metadata:
   category: "Agent Orchestration Frameworks"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # LangGraph
