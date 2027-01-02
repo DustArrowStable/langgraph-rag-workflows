@@ -1,6 +1,6 @@
 ---
 name: rag
-description: "Production Retrieval-Augmented Generation (RAG) architecture covering structure-aware chunking, tenant ACL pre-filtering, hybrid BM25 + dense Reciprocal Rank Fusion (RRF), and grounded abstention gates."
+description: "Production Retrieval-Augmented Generation (RAG) architecture covering structure-aware chunking, tenant ACL pre-filtering, hybrid BM25 + dense Reciprocal Rank Fusion (RRF), and grounded abstention gates (run `node .agents/skills/rag/scripts/check-rag.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Retrieval & Agent Patterns"

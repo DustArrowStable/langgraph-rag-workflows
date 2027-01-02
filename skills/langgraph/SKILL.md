@@ -1,6 +1,6 @@
 ---
 name: langgraph
-description: "Production LangGraph stateful workflow architecture covering typed reducer state schemas, deterministic conditional edges, durable thread checkpointing, `interrupt()` approval gates, and recursion caps."
+description: "Production LangGraph stateful workflow architecture covering typed reducer state schemas, deterministic conditional edges, durable thread checkpointing, `interrupt()` approval gates, and recursion caps (run `node .agents/skills/langgraph/scripts/check-langgraph.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Agent Orchestration Frameworks"

@@ -1,6 +1,6 @@
 ---
 name: langchain
-description: "Production LangChain Core (LCEL) architecture covering composable Runnable pipelines, `with_structured_output(include_raw=True)`, retry/fallback chains, bounded batch concurrency, and callback telemetry."
+description: "Production LangChain Core (LCEL) architecture covering composable Runnable pipelines, `with_structured_output(include_raw=True)`, retry/fallback chains, bounded batch concurrency, and callback telemetry (run `node .agents/skills/langchain/scripts/check-langchain.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "LLM SDKs & Frameworks"

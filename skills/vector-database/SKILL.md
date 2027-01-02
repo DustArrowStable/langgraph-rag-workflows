@@ -1,6 +1,6 @@
 ---
 name: vector-database
-description: "Production vector database engineering covering strict dimension/L2-norm validation, mandatory tenant/ACL pre-filtering, HNSW `ef_search` recall tuning, and deterministic Reciprocal Rank Fusion (RRF) hybrid search."
+description: "Production vector database engineering covering strict dimension/L2-norm validation, mandatory tenant/ACL pre-filtering, HNSW `ef_search` recall tuning, and deterministic Reciprocal Rank Fusion (RRF) hybrid search (run `node .agents/skills/vector-database/scripts/check-vector-database.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Vector And ML Data"

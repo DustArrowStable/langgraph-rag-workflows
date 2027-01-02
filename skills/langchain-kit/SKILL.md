@@ -1,6 +1,6 @@
 ---
 name: langchain-kit
-description: "Production LangChain v0.3 orchestration kit composing LCEL `RunnableLambda` pipelines with strict Pydantic JSON-schema extraction, bounded RAG context budgeting, retries, and provider fallbacks."
+description: "Production LangChain v0.3 orchestration kit composing LCEL `RunnableLambda` pipelines with strict Pydantic JSON-schema extraction, bounded RAG context budgeting, retries, and provider fallbacks (run `node .agents/skills/langchain-kit/scripts/check-langchain-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "LLM Orchestration & RAG"
