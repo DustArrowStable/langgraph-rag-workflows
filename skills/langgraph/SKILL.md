@@ -162,27 +162,27 @@ def resume_approval(graph, *, thread_id: str, approved: bool) -> dict[str, objec
 
 ## LangGraph Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing LangGraph modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, `uv.lock`, target `*.py` files, and LangGraph architectural gates (`typedDictStateWithOperatorAddReducer`, `boundedIterationRouterAndRecursionLimit`, `humanInterruptGateAndCheckpointer`, `noInPlaceStateMutationInNodesHygiene`) before modifying files:
+When implementing, refactoring, or auditing LangGraph modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, `uv.lock`, target `*.py` files, and LangGraph architectural gates (`typedDictStateWithOperatorAddReducer`, `boundedIterationRouterAndRecursionLimit`, `humanInterruptGateAndCheckpointer`, `noInPlaceStateMutationInNodesHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/langgraph/scripts/check-langgraph.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/langgraph` or `.claude/skills/langgraph`, run the corresponding `scripts/check-langgraph.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/langgraph`, `.claude/skills/langgraph`, `.windsurf/skills/langgraph`, or `skills/langgraph`, replace `.agents/skills/langgraph` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`langgraphPyprojectReady`, `targetFilesFound`, `typedDictStateWithOperatorAddReducer`, `boundedIterationRouterAndRecursionLimit`, `humanInterruptGateAndCheckpointer`, `noInPlaceStateMutationInNodesHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`langgraphPyprojectReady`, `targetFilesFound`, `typedDictStateWithOperatorAddReducer`, `boundedIterationRouterAndRecursionLimit`, `humanInterruptGateAndCheckpointer`, `noInPlaceStateMutationInNodesHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `langgraphPyprojectReady`, `targetFilesFound`, `typedDictStateWithOperatorAddReducer`, `boundedIterationRouterAndRecursionLimit`, `humanInterruptGateAndCheckpointer`, or `noInPlaceStateMutationInNodesHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved LangGraph manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `StateGraph` typed state reducers, conditional cycle guards, checkpointer configuration, and `interrupt()` node boundaries before editing. Run `node .agents/skills/langgraph/scripts/check-langgraph.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/langgraph/scripts/check-langgraph.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `StateGraph` typed state reducers, conditional cycle guards, checkpointer configuration, and `interrupt()` node boundaries before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/langgraph/scripts/check-langgraph.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/langgraph/scripts/check-langgraph.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

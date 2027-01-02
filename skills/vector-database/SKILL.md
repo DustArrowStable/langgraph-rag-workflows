@@ -126,27 +126,27 @@ def hybrid_rrf_search(
 
 ## Vector Database Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Vector Database modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Vector Database architectural gates (`embeddingDimFiniteAndZeroNormGuards`, `mandatoryTenantAclPreFilterAndEfSearch`, `weightedRrfFusionAndDocDeduplication`, `noUnfilteredAnnVectorSearchHygiene`) before modifying files:
+When implementing, refactoring, or auditing Vector Database modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Vector Database architectural gates (`embeddingDimFiniteAndZeroNormGuards`, `mandatoryTenantAclPreFilterAndEfSearch`, `weightedRrfFusionAndDocDeduplication`, `noUnfilteredAnnVectorSearchHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/vector-database/scripts/check-vector-database.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/vector-database` or `.claude/skills/vector-database`, run the corresponding `scripts/check-vector-database.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/vector-database`, `.claude/skills/vector-database`, `.windsurf/skills/vector-database`, or `skills/vector-database`, replace `.agents/skills/vector-database` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`vectorDbIndexPyprojectReady`, `targetFilesFound`, `embeddingDimFiniteAndZeroNormGuards`, `mandatoryTenantAclPreFilterAndEfSearch`, `weightedRrfFusionAndDocDeduplication`, `noUnfilteredAnnVectorSearchHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`vectorDbIndexPyprojectReady`, `targetFilesFound`, `embeddingDimFiniteAndZeroNormGuards`, `mandatoryTenantAclPreFilterAndEfSearch`, `weightedRrfFusionAndDocDeduplication`, `noUnfilteredAnnVectorSearchHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `vectorDbIndexPyprojectReady`, `targetFilesFound`, `embeddingDimFiniteAndZeroNormGuards`, `mandatoryTenantAclPreFilterAndEfSearch`, `weightedRrfFusionAndDocDeduplication`, or `noUnfilteredAnnVectorSearchHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Vector Database manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect embedding model dimensionality, HNSW/IVF index parameters, metadata payload indexes, and Recall@10 benchmarks before modifying vector retrieval pipelines. Run `node .agents/skills/vector-database/scripts/check-vector-database.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/vector-database/scripts/check-vector-database.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect embedding model dimensionality, HNSW/IVF index parameters, metadata payload indexes, and Recall@10 benchmarks before modifying vector retrieval pipelines.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/vector-database/scripts/check-vector-database.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/vector-database/scripts/check-vector-database.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
